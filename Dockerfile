@@ -1,5 +1,7 @@
 FROM harbor.ntppool.org/perlorg/base-os:3.24.4
 
+LABEL org.opencontainers.image.source="https://github.com/perlorg/perlweb"
+
 # Note that this only builds dependencies and such, it doesn't
 # actually include the site code etc itself. The site code
 # includes the documents which are updated more often and we
