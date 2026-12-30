@@ -44,12 +44,6 @@
   [% BLOCK book_block %]
   <div class="col-12 col-md-6 space-top-large">
       <h3 id="[% name %]">[% title %]</h3>
-      [% IF isbn %]
-      <img src="https://images.amazon.com/images/P/[% isbn %].01._SCLZZZZZZZ_.jpg"
-      style="height:240px; margin:0 auto;">
-      [% ELSE %]
-        <img src="[% combust.static_url('/images/icons/empty-book.png') %]" style="width:120px;height:240px;margin:0 auto">
-      [% END %]
       <span class="author">[% author %]</span><br />
       <p class="description">
           [% IF link %]<a [% IF link.match('http') %] [% END %] href="[% link %]"><strong>Read [% IF sample %]sample chapters[% ELSE %]the entire book free[% END %] online...</strong></a><br />[% END %]

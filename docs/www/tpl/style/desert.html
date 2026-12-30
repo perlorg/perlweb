@@ -1,0 +1,159 @@
+[%-
+  # The front page brings its own desert, all other pages get a small one with their title
+  PROCESS tpl/desert.html;
+  TRY;
+    PROCESS "tpl/sections/${page.section}_config.html";
+  CATCH;
+  END;
+-%]
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="[% page.description | html %]">
+    [%# The page has its own night theme, without this the Dark Reader extension recolors the desert %]
+    <meta name="darkreader-lock">
+    <title>[% page.title %] - [% site.name %]</title>
+    <link rel="canonical" href="https://www.perl.org[% combust.request.path | html %]">
+    <link rel="icon" type="image/svg+xml" href="[% combust.static_url('/images/desert.svg') %]">
+    <link rel="stylesheet" href="[% combust.static_url('/css/desert.css') %]">
+    [%- UNLESS page.section == 'home' %]
+    <link rel="stylesheet" href="[% combust.static_url('/css/desert_pages.css') %]">
+    [%- END %]
+    <script>
+      // The choice is only remembered if the browser allows storage, access throws if it is blocked
+      let storage = null;
+      try { storage = localStorage; } catch {}
+
+      // Applied before anything is rendered to avoid a flash
+      const root = document.documentElement;
+      const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      const setTheme = theme => {
+        root.dataset.theme = theme;
+        document.querySelector('.theme-toggle')?.setAttribute('aria-checked', theme === 'dark');
+      };
+      setTheme(storage?.getItem('theme') ?? system);
+      addEventListener('DOMContentLoaded', () => setTheme(root.dataset.theme));
+
+      addEventListener('click', async event => {
+
+        // The toggle, the sun and the moon switch between day and night
+        if (event.target.closest('.theme')) {
+          setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+          storage?.setItem('theme', root.dataset.theme);
+        }
+
+        const copy = event.target.closest('.copy');
+        if (copy) {
+          await navigator.clipboard.writeText(copy.dataset.command);
+          const status = document.querySelector('.status');
+          copy.classList.add('copied');
+          status.textContent = 'Copied';
+          setTimeout(() => {
+            copy.classList.remove('copied');
+            status.textContent = '';
+          }, 1500);
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <header class="column">
+      <a class="logo" href="/">
+        [% PROCESS camel %]
+        Perl
+      </a>
+      <nav>
+        [%- FOREACH link = [
+          ['about', '/about.html', 'About'],
+          ['download', '/get.html', 'Download'],
+          ['learn', '/learn.html', 'Learn'],
+          ['docs', '/docs.html', 'Docs'],
+          ['cpan', '/cpan.html', 'CPAN'],
+          ['community', '/community.html', 'Community']
+        ] %]
+        <a href="[% link.1 %]"[% ' aria-current="true"' IF page.section == link.0 || (page.section == 'events' && link.0 == 'community') %]>[% link.2 %]</a>
+        [%- END %]
+      </nav>
+      <button type="button" class="theme theme-toggle" role="switch" aria-label="Dark mode" aria-checked="false">
+        [% PROCESS to_day %]
+        [% PROCESS to_night %]
+      </button>
+    </header>
+
+    <main>
+[%- IF page.section == 'home' %]
+[% content %]
+[%- ELSE %]
+      <div class="top">
+        [% PROCESS strip %]
+        <div class="title column">
+          <h1>[% page.title %]</h1>
+          <p>[% page.description %]</p>
+        </div>
+      </div>
+
+      <div class="page column">
+        [% content %]
+
+        [%- quick_links = BLOCK;
+          INCLUDE tpl/quick_links_1;
+          INCLUDE tpl/quick_links_2;
+          INCLUDE tpl/quick_links_3;
+        END %]
+        [%- IF quick_links.match('\S') %]
+        <aside class="quick row">
+          [% quick_links %]
+        </aside>
+        [%- END %]
+      </div>
+[%- END %]
+    </main>
+
+    <footer class="column">
+      [%- UNLESS page.section == 'home' %]
+      <p class="tip">[% tip.title %] [% tip.desc %]</p>
+      [%- END %]
+      [% PROCESS fox %]
+      <div class="more">
+        <section>
+          <h2>Perl news</h2>
+          <ul role="list">
+            [% quicknews('perlnews', '', 5) %]
+          </ul>
+        </section>
+        <section>
+          <h2>Fresh on CPAN</h2>
+          <ul role="list">
+            [% quicknews('cpanrecent', '', 6) %]
+          </ul>
+        </section>
+        <section>
+          <h2>More Perl</h2>
+          <ul role="list">
+            <li><a href="https://perldoc.perl.org/perldelta">What’s new in [% perl_stats.perl_version %]</a></li>
+            <li><a href="https://learn.perl.org">Learn Perl</a></li>
+            <li><a href="https://github.com/Perl/perl5">Source code</a></li>
+            <li><a href="https://dev.perl.org">Perl development</a></li>
+            <li><a href="https://blogs.perl.org">Blogs</a></li>
+            <li><a href="https://jobs.perl.org">Jobs</a></li>
+            <li><a href="https://www.perlfoundation.org">The Perl and Raku Foundation</a></li>
+            <li><a href="https://raku.org">Raku, a sister language</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Sponsored by</h2>
+          <div class="sponsor">[% INCLUDE tpl/sponsor.html %]</div>
+        </section>
+      </div>
+      <p>
+        © 2002-[% USE date; date.format(date.now, '%Y') %] Perl.org,
+        <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/3.0/us/">CC BY-NC-ND 3.0</a>,
+        <a href="/siteinfo.html">about this site</a>.
+      </p>
+    </footer>
+    <div class="status" role="status"></div>
+    [% PROCESS tpl/googleanalytics.html %]
+  </body>
+</html>

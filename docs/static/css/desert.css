@@ -731,7 +731,7 @@ h2 + p {
 }
 
 /* Made from the same pixels as the desert, with two steps in every corner */
-.panel, .links {
+.panel, .links, .quick {
   position: relative;
   border: 3px solid var(--panel-rim);
   background: var(--panel);
@@ -745,7 +745,7 @@ h2 + p {
 }
 
 /* The inner step of every corner, and a thicker lower edge */
-.panel::after, .links::after {
+.panel::after, .links::after, .quick::after {
   position: absolute;
   inset: 0;
   background:
