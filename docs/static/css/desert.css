@@ -1,0 +1,1135 @@
+/* Late afternoon, "only" keeps browsers with a forced dark mode from changing everything but the desert */
+:root {
+  color-scheme: only light;
+  --paper: #fcf6ec;
+  --line: #ebdfcb;
+  --muted: #655340;
+  --strong: #2b1d14;
+  --text: #4a3a2d;
+  --accent: #b2472a;
+  --accent-high: #9c3b21;
+  --on-accent: #fff8ec;
+  --chip: rgb(160 110 60 / 0.13);
+  --accent-low: #8a3219;
+  --panel: #fffbf3;
+  --panel-high: #fff5e4;
+  --panel-line: #f1e6d3;
+  --panel-rim: #cdb08a;
+
+  /* Desert */
+  --sky-0: #a2d4e0;
+  --sky-1: #bedfde;
+  --sky-2: #dee5d0;
+  --sky-3: #f7deb8;
+  --sky-4: #facb9a;
+  --star: transparent;
+  --sun: #fffae3;
+  --glow: #fff3cd;
+  --cloud: #eaf6f8;
+  --cloud-low: #cbe7ec;
+  --far: #efc096;
+  --far-shade: #dfa788;
+  --far-light: #f7d2ab;
+  --mid: #e3a26f;
+  --mid-shade: #c8815e;
+  --mid-light: #efb98a;
+  --trail: #d18a57;
+  --trail-shade: #b26a48;
+  --trail-light: #e2a470;
+  --near: #e2ae78;
+  --near-shade: #cc8e5f;
+  --near-light: #efc594;
+  --shore-1: #e8c094;
+  --shore-2: #efd1ae;
+  --shore-3: #f6e4cf;
+
+  /* Everybody who lives there */
+  --camel: #7b4a2b;
+  --camel-shade: #54301b;
+  --camel-light: #a56d42;
+  --eye: #1d120b;
+  --red: #b2392a;
+  --teal: #2f7f86;
+  --ochre: #e0a032;
+  --leaf: #6f8f3f;
+  --leaf-shade: #48682c;
+  --trunk: #8c623c;
+  --trunk-shade: #64432a;
+  --water: #7cc0c9;
+  --water-light: #c4e8ea;
+  --water-shade: #5a9fae;
+  --linen: #f8ecd2;
+  --linen-shade: #dcc49d;
+  --stripe: #b4472a;
+  --inside: #3a2115;
+  --dust: #cf9764;
+  --dust-shade: #b67d4f;
+}
+
+/* A clear night with moonlight */
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #12111f;
+  --line: #2a2840;
+  --muted: #aea9c0;
+  --strong: #f4efe6;
+  --text: #dad6e2;
+  --accent: #eda566;
+  --accent-high: #f6b981;
+  --on-accent: #24150b;
+  --chip: rgb(170 160 220 / 0.14);
+  --accent-low: #b87440;
+  --panel: #181728;
+  --panel-high: #201f34;
+  --panel-line: #27253a;
+  --panel-rim: #38354f;
+  --keyword: #ff9a57;
+  --string: #b5dc74;
+  --variable: #7bd3ea;
+  --function: #ffd166;
+  --number: #f59fb4;
+
+  /* Desert */
+  --sky-0: #0f1330;
+  --sky-1: #161a3d;
+  --sky-2: #1f214c;
+  --sky-3: #2c2a5a;
+  --sky-4: #3d3566;
+  --star: #fff;
+  --cloud: #1b2048;
+  --cloud-low: #171b3f;
+  --far: #38335f;
+  --far-shade: #2e2a54;
+  --far-light: #4b4477;
+  --mid: #2b284f;
+  --mid-shade: #222042;
+  --mid-light: #3d3866;
+  --trail: #211f40;
+  --trail-shade: #191832;
+  --trail-light: #332f58;
+  --near: #1c1a36;
+  --near-shade: #161529;
+  --near-light: #2b2850;
+  --shore-1: #1a1832;
+  --shore-2: #17152b;
+  --shore-3: #141325;
+
+  /* Everybody who lives there */
+  --camel: #0e0d1b;
+  --camel-shade: #090812;
+  --camel-light: #57507f;
+  --eye: #0e0d1b;
+  --red: #4a1f30;
+  --teal: #1c3a4e;
+  --ochre: #5b4430;
+  --leaf: #1d3a3c;
+  --leaf-shade: #142a30;
+  --trunk: #2b2338;
+  --trunk-shade: #1c172a;
+  --water: #323a72;
+  --water-light: #8f97cf;
+  --water-shade: #272c5c;
+  --linen: #d9cbb4;
+  --linen-shade: #a08f7d;
+  --stripe: #c4684c;
+  --inside: #4b3a3a;
+  --dust: #4a4474;
+  --dust-shade: #3c3763;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+/* Dawn and dusk take a moment */
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  transition: background-color 0.8s;
+}
+
+/* Light text on dark looks bolder than it is */
+[data-theme=dark] body, .panel {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Everything shares two edges */
+.column {
+  width: min(100% - 2.5rem, 64rem);
+  margin-inline: auto;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--strong);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+b {
+  color: var(--strong);
+  font-weight: 600;
+}
+
+pre, code {
+  font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+pre {
+  margin: 0;
+  font-size: 0.84375rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+pre > code {
+  font: inherit;
+}
+
+:not(pre) > code {
+  padding: 0.12em 0.32em;
+  border-radius: 0.25rem;
+  background: var(--chip);
+  color: var(--strong);
+  font-size: 0.8125em;
+  white-space: nowrap;
+}
+
+:is(a, button, pre):focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+section p a, footer a {
+  color: var(--strong);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s;
+}
+
+section p a:hover, footer a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* Only for screen readers */
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The desert starts behind the header, and the hero below it */
+main {
+  display: grid;
+  grid-area: 1 / 1 / span 3;
+  grid-template: subgrid / minmax(0, 1fr);
+}
+
+.hero {
+  grid-row: 2;
+}
+
+/* Desert, the position of everything is rounded to keep the pixels square */
+.top {
+  display: grid;
+  grid-row: span 2;
+  grid-template: subgrid / minmax(0, 1fr);
+  position: relative;
+  overflow: hidden;
+  background: var(--sky-0);
+  transition: background-color 0.8s;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  --screen: calc(100vw / 3);
+  --distance: 330;
+}
+
+.ground {
+  translate: 0 calc(round(up, 100%, 1px) - 24px);
+}
+
+svg:has([class^=px-]) {
+  shape-rendering: crispEdges;
+}
+
+.scene :is(path, rect) {
+  transition: fill 0.8s;
+}
+
+.sky-0 { fill: var(--sky-0); }
+.sky-1 { fill: var(--sky-1); }
+.sky-2 { fill: var(--sky-2); }
+.sky-3 { fill: var(--sky-3); }
+.sky-4 { fill: var(--sky-4); }
+.far { fill: var(--far); }
+.far-shade { fill: var(--far-shade); }
+.far-light { fill: var(--far-light); }
+.mid { fill: var(--mid); }
+.mid-shade { fill: var(--mid-shade); }
+.mid-light { fill: var(--mid-light); }
+.trail { fill: var(--trail); }
+.trail-shade { fill: var(--trail-shade); }
+.trail-light { fill: var(--trail-light); }
+path.near { fill: var(--near); }
+.near-shade { fill: var(--near-shade); }
+.near-light { fill: var(--near-light); }
+.shore-1 { fill: var(--shore-1); }
+.shore-2 { fill: var(--shore-2); }
+.shore-3 { fill: var(--shore-3); }
+.paper { fill: var(--paper); }
+
+.px-a { fill: var(--dust); }
+.px-A { fill: var(--dust-shade); }
+.px-b { fill: var(--camel); }
+.px-c { fill: var(--cloud); }
+.px-C { fill: var(--cloud-low); }
+.px-d { fill: var(--camel-shade); }
+.px-e { fill: var(--eye); }
+.px-f { fill: #f79a3c; }
+.px-F { fill: #ffd980; }
+.px-g { fill: var(--leaf); }
+.px-G { fill: var(--leaf-shade); }
+.px-h { fill: var(--camel-light); }
+.px-i { fill: var(--trim, var(--camel)); }
+.px-k { fill: var(--inside); }
+.px-l { fill: #f79a3c; opacity: 0.16; }
+.px-m { fill: #f3eedb; }
+.px-M { fill: #d3ccc4; }
+.px-n { fill: #cfc8ff; opacity: 0.16; }
+.px-o { fill: var(--water-light); }
+.px-p { fill: var(--water); }
+.px-P { fill: var(--water-shade); }
+.px-q { fill: var(--water-light); }
+.px-r { fill: var(--stripe); }
+.px-s { fill: var(--blanket, var(--camel)); }
+.px-S { fill: var(--blanket, var(--camel-light)); }
+.px-t { fill: var(--trunk); }
+.px-T { fill: var(--trunk-shade); }
+.px-w { fill: var(--linen); }
+.px-W { fill: var(--linen-shade); }
+.px-x { fill: currentColor; }
+.px-y { fill: var(--sun); }
+.px-Y { fill: var(--glow); opacity: 0.6; }
+.px-z { fill: currentColor; opacity: 0.45; }
+
+.star {
+  fill: var(--star);
+}
+
+.star-faint {
+  opacity: 0.4;
+}
+
+.stars-side {
+  width: max(0px, round(var(--screen) / 2 - 176px, 1px));
+}
+
+.stars-right {
+  translate: round(var(--screen) / 2 + 176px, 1px);
+}
+
+.cloud {
+  animation: drift 160s steps(24) infinite alternate;
+}
+
+/* There has to be enough room next to the column */
+.cloud-left, .cloud-right {
+  display: none;
+}
+
+.cloud-left {
+  --x: round(var(--screen) * 0.03, 1px);
+}
+
+.cloud-right {
+  --x: round(var(--screen) * 0.86, 1px);
+  animation-duration: 210s;
+  animation-direction: alternate-reverse;
+}
+
+.cloud-low {
+  --x: round(var(--screen) * 0.17, 1px);
+  animation-duration: 260s;
+}
+
+/* Sunset and moonrise */
+.orbit {
+  translate: round(var(--screen) * 0.78, 1px);
+}
+
+.orbit > g {
+  cursor: pointer;
+  transition: translate 1.2s cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+[data-theme=dark] .sun, :root:not([data-theme=dark]) .moon {
+  translate: 0 90px;
+}
+
+/* All frames of a sprite are next to each other, and only one at a time fits into the picture */
+.frames {
+  animation: play calc(var(--frames) * var(--beat, 0.25s)) steps(var(--frames)) infinite;
+}
+
+/* Camels move 4 pixels a second, which is also the speed of their feet */
+.walker {
+  translate: calc(var(--x) * 1px);
+  animation: walk calc(var(--distance) * 0.25s) steps(var(--distance)) calc((var(--x) + 24) * -0.25s) infinite;
+}
+
+.climber {
+  transform: translateY(-31px);
+  animation: climb 82.5s steps(1) calc((var(--x) + 24) * -0.25s) infinite;
+}
+
+.walker:nth-of-type(2n) .frames {
+  animation-delay: -0.5s;
+}
+
+.walker:nth-of-type(3n) .frames {
+  animation-delay: -0.25s;
+}
+
+.walker-wide {
+  display: none;
+}
+
+[class*=blanket-] {
+  --trim: color-mix(in srgb, var(--blanket) 65%, var(--linen));
+}
+
+.blanket-red {
+  --blanket: var(--red);
+}
+
+.blanket-teal {
+  --blanket: var(--teal);
+}
+
+.blanket-ochre {
+  --blanket: var(--ochre);
+}
+
+/* The first one shows up after a few seconds */
+.devil-path {
+  translate: round(var(--screen) * 0.45, 1px);
+}
+
+.devil {
+  --beat: 0.12s;
+  opacity: 0;
+  animation: whirl 97s linear -70s infinite;
+}
+
+/* The oasis is always in view */
+g.near {
+  translate: round(max(var(--screen) * 0.17, 40px) - 280px, 1px);
+}
+
+.fire {
+  --beat: 0.18s;
+}
+
+/* Only needed at night */
+.fire, .lantern {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+[data-theme=dark] :is(.fire, .lantern) {
+  opacity: 1;
+}
+
+.water {
+  --beat: 1.4s;
+}
+
+/* One snore in eight, starting with the empty second frame */
+.zzz {
+  --beat: 0.8s;
+  animation: snore 25.6s step-end -19.2s infinite;
+}
+
+.zzz .frames {
+  animation-delay: -0.8s;
+}
+
+@media (min-width: 56rem) {
+  .scene {
+    --distance: 660;
+  }
+}
+
+@media (min-width: 80rem) {
+  .cloud-right {
+    display: inline;
+  }
+}
+
+@media (min-width: 118rem) {
+  .scene {
+    --distance: 1320;
+  }
+
+  .walker-wide {
+    display: inline;
+  }
+
+  .cloud-left {
+    display: inline;
+  }
+}
+
+@media (min-width: 240rem) {
+  .scene {
+    --distance: 2640;
+  }
+}
+
+@keyframes drift {
+  from { translate: var(--x); }
+  to { translate: calc(var(--x) + 24px); }
+}
+
+@keyframes play {
+  to { translate: calc(var(--frames) * var(--width) * -1px); }
+}
+
+@keyframes snore {
+  from { visibility: visible; }
+  12.5%, to { visibility: hidden; }
+}
+
+@keyframes walk {
+  from { translate: -24px; }
+  to { translate: calc((var(--distance) - 24) * 1px); }
+}
+
+@keyframes whirl {
+  0%, 80% { opacity: 0; translate: 0; }
+  83%, 96% { opacity: 1; }
+  100% { opacity: 0; translate: 58px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scene * {
+    animation: none;
+    transition: none;
+  }
+
+  .cloud {
+    translate: var(--x);
+  }
+}
+
+/* Header */
+header {
+  z-index: 1;
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding-block: 1.25rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-right: 0.5rem;
+  color: var(--strong);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+[data-theme=dark] .logo svg {
+  --camel: #c08a5c;
+  --camel-light: #dcae80;
+  --camel-shade: #8a5c3a;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+nav a {
+  color: color-mix(in srgb, var(--strong) 78%, transparent);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+nav a:hover {
+  color: var(--strong);
+}
+
+/* Shows where it goes */
+.theme-toggle {
+  flex: none;
+  margin: -0.375rem -0.375rem -0.375rem auto;
+  padding: 0.375rem;
+  border: 0;
+  background: none;
+  color: color-mix(in srgb, var(--strong) 78%, transparent);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--strong);
+}
+
+[data-theme=dark] .theme-toggle {
+  color: var(--accent);
+}
+
+[data-theme=dark] .theme-toggle:hover {
+  color: var(--accent-high);
+}
+
+.theme-toggle svg {
+  display: block;
+}
+
+[data-theme=dark] .to-night, [data-theme=light] .to-day {
+  display: none;
+}
+
+/* Hero, the sky keeps its color until after the last button */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2.5rem;
+  align-items: start;
+  padding: clamp(1.5rem, 4vw, 2.75rem) 0 366px;
+}
+
+.intro {
+  padding-top: 1.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.375rem, 1.5rem + 3.6vw, 3.25rem);
+  letter-spacing: -0.026em;
+  line-height: 1.08;
+  word-spacing: 0.05em;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.intro p {
+  max-width: 34rem;
+  margin: 1.25rem 0 1.75rem;
+  color: color-mix(in srgb, var(--strong) 84%, transparent);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+/* Everything around the text belongs to the sun */
+.hero {
+  pointer-events: none;
+}
+
+.hero > * > *, .example {
+  pointer-events: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  --fill: var(--accent);
+  --low: var(--accent-low);
+  padding: 0.5625rem 1.375rem 0.75rem;
+  background:
+    linear-gradient(var(--low), var(--low)) 3px 100% / calc(100% - 6px) 3px no-repeat,
+    linear-gradient(var(--low), var(--low)) 0 calc(100% - 3px) / 100% 3px no-repeat,
+    linear-gradient(var(--fill), var(--fill)) 3px 0 / calc(100% - 6px) calc(100% - 3px) no-repeat,
+    linear-gradient(var(--fill), var(--fill)) 0 3px / 100% calc(100% - 6px) no-repeat;
+  color: var(--on-accent);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  --fill: var(--accent-high);
+}
+
+.button-quiet {
+  --fill: var(--panel);
+  --low: var(--panel-rim);
+  color: var(--strong);
+}
+
+.button-quiet:hover {
+  --fill: var(--panel-high);
+}
+
+/* Sections */
+section {
+  margin-top: clamp(4rem, 9vw, 6rem);
+  scroll-margin-top: 2rem;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+/* Narrow screens break between the sentences */
+h2 span {
+  display: inline-block;
+}
+
+h2 + p {
+  max-width: 41rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Made from the same pixels as the desert, with two steps in every corner */
+.panel, .links {
+  position: relative;
+  border: 3px solid var(--panel-rim);
+  background: var(--panel);
+  clip-path: polygon(
+    0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+}
+
+/* The inner step of every corner, and a thicker lower edge */
+.panel::after, .links::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--panel-rim), var(--panel-rim)) 0 0 / 3px 3px no-repeat,
+    linear-gradient(var(--panel-rim), var(--panel-rim)) 100% 0 / 3px 3px no-repeat,
+    linear-gradient(var(--panel-rim), var(--panel-rim)) 0 100% / 100% 3px no-repeat;
+  content: "";
+  pointer-events: none;
+}
+
+.panel pre {
+  color: var(--strong);
+  font-size: 0.875rem;
+}
+
+/* Code is as dark as deep water, it would be brighter than the sun otherwise */
+[data-theme=light] .panel {
+  --accent: #f2ac6c;
+  --muted: #a9c5c7;
+  --strong: #f3f4ea;
+  --text: #d5e2df;
+  --panel: #14333a;
+  --panel-line: #214a52;
+  --panel-rim: var(--teal);
+  --keyword: #ffa766;
+  --string: #c3e37c;
+  --variable: #8be0ee;
+  --function: #ffda7a;
+  --number: #ffb0bd;
+}
+
+.panel-title {
+  padding: 0.625rem 1.25rem;
+  border-bottom: 3px solid var(--panel-line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.panel-title b {
+  margin-right: 0.5rem;
+}
+
+.example pre {
+  overflow-x: auto;
+  padding: 1.125rem 1.25rem;
+  white-space: pre;
+}
+
+.panel-output {
+  border-top: 3px solid var(--panel-line);
+}
+
+.panel b {
+  font-weight: 400;
+}
+
+.panel i {
+  font-style: normal;
+}
+
+.prompt, .output, .c {
+  color: var(--muted);
+}
+
+.prompt {
+  user-select: none;
+}
+
+.d {
+  color: var(--variable);
+}
+
+.f {
+  color: var(--function);
+}
+
+.k {
+  color: var(--keyword);
+}
+
+.s {
+  color: var(--string);
+}
+
+.v {
+  color: var(--number);
+}
+
+/* Steps are connected by a trail */
+.steps {
+  margin: 0;
+  padding: 0.125rem 0 0.3125rem;
+  counter-reset: step;
+  list-style: none;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  margin-left: 3.125rem;
+  padding: 0.8125rem 1.25rem 0.8125rem 0;
+  counter-increment: step;
+}
+
+.steps li::before {
+  position: absolute;
+  top: 0.875rem;
+  left: -1.875rem;
+  width: 21px;
+  height: 21px;
+  background:
+    linear-gradient(var(--panel-line), var(--panel-line)) 3px 0 / 15px 100% no-repeat,
+    linear-gradient(var(--panel-line), var(--panel-line)) 0 3px / 100% 15px no-repeat;
+  color: var(--strong);
+  content: counter(step);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 21px;
+  text-align: center;
+}
+
+.steps li:not(:last-child)::after {
+  position: absolute;
+  top: 2.375rem;
+  bottom: -0.625rem;
+  left: calc(-1.875rem + 9px);
+  width: 3px;
+  background: repeating-linear-gradient(var(--panel-rim) 0 3px, transparent 3px 9px);
+  content: "";
+}
+
+/* Only the code is separated, not the line */
+.steps li + li {
+  background: linear-gradient(var(--panel-line), var(--panel-line)) no-repeat 5.5rem 0 / 100% 3px;
+}
+
+.row-label {
+  color: var(--strong);
+  font-size: 0.875rem;
+  line-height: 1.4rem;
+}
+
+.row-label small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.copy {
+  display: block;
+  margin: -0.125rem -0.25rem -0.25rem 0.75rem;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.copy:hover {
+  color: var(--strong);
+}
+
+.copy svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.3;
+}
+
+.copy:not(.copied) .copied-icon, .copied .copy-icon {
+  display: none;
+}
+
+.copied, .copied:hover {
+  color: var(--string);
+}
+
+/* Why */
+.why {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-top: 2.25rem;
+}
+
+/* As wide as the widest icon, so all titles line up */
+.why > div {
+  display: grid;
+  grid-template-columns: 57px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 1rem;
+}
+
+.why svg {
+  grid-row: span 2;
+  justify-self: center;
+}
+
+[data-theme=dark] .why svg {
+  --trunk: #a8794e;
+  --trunk-shade: #7a5436;
+  --camel-light: #dcae80;
+  --dust: #e0ab74;
+  --water-light: #8f97cf;
+}
+
+h3 {
+  margin-bottom: 0.375rem;
+  font-size: 1.125rem;
+}
+
+.why p {
+  font-size: 1rem;
+}
+
+/* Links share one card, the gap between them is the line */
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  background: var(--panel-line);
+}
+
+.links a {
+  padding: 1.125rem 1.25rem 1.375rem;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.links a:hover {
+  background: var(--panel-high);
+}
+
+.example pre:focus-visible, .links a:focus-visible {
+  outline-offset: -3px;
+}
+
+.links b {
+  display: block;
+  font-size: 1.0625rem;
+}
+
+.links a:hover b {
+  color: var(--accent);
+}
+
+/* Footer */
+footer {
+  position: relative;
+  margin-top: clamp(6rem, 12vw, 8rem);
+  padding-block: 1.5rem 2.5rem;
+  border-top: 3px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.more {
+  display: grid;
+  grid-template-columns: 1.5fr 1.25fr 1.25fr 189px;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.more section {
+  margin: 0;
+}
+
+.more h2 {
+  margin-bottom: 0.625rem;
+  font-size: 1rem;
+}
+
+.more ul {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  line-height: 1.45;
+  list-style: none;
+}
+
+.more li a {
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration-color: transparent;
+}
+
+.more li a:hover {
+  color: var(--strong);
+}
+
+/* Always white, the logos are not made for the night. The text next to them is only for screen readers. */
+.sponsor {
+  display: grid;
+  place-items: center;
+  max-width: 189px;
+  height: 90px;
+  padding-inline: 8px;
+  background:
+    linear-gradient(#fff, #fff) 3px 0 / calc(100% - 6px) 100% no-repeat,
+    linear-gradient(#fff, #fff) 0 3px / 100% calc(100% - 6px) no-repeat;
+  font-size: 0;
+}
+
+.sponsor img {
+  max-width: 100%;
+  height: auto;
+}
+
+[data-theme=dark] .sponsor {
+  filter: brightness(0.85);
+}
+
+.fox {
+  --linen: #ebcd9f;
+  position: absolute;
+  right: 1.5rem;
+  bottom: calc(100% + 3px);
+}
+
+[data-theme=dark] .fox {
+  --eye: #12111f;
+  --linen: #8f86b8;
+}
+
+@media (max-width: 63.99rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    padding-top: 0.5rem;
+  }
+
+  .why {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 41rem;
+  }
+
+  .more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 47.99rem) {
+  header {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+
+  nav {
+    order: 1;
+    width: 100%;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .more {
+    column-gap: 1.5rem;
+  }
+
+  .steps li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .steps li + li {
+    background-position-x: 0;
+  }
+
+  .steps .row-label {
+    grid-column: 1 / -1;
+  }
+}
