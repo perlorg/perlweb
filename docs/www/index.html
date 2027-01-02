@@ -1,82 +1,115 @@
-[%
+[%-
   page.import({
-      title           => 'The Perl Programming Language',
-      section         => 'home',
-      description     => 'The Perl Programming Language at Perl.org. Links and '
-                      _ 'other helpful resources for new and experienced Perl programmers.',
-      include_sponsor => 1,
+      title       => 'The Perl Programming Language',
+      section     => 'home',
+      description => 'Write it today, run it for decades. Perl is the programming language for code that lasts.',
   });
 
-  # Random messages
-  cpan_msg = perl_stats.cpan_dists _ ' extensions on CPAN';
-  headlines = [
-      'Flexible &amp; Powerful',
-      cpan_msg,
-  ];
-  rand_num = headlines.size.rand;
-  headline = headlines.$rand_num;
-%]
+  PROCESS tpl/desert.html;
+  version = perl_stats.perl_version.replace('\.\d+$', '');
+-%]
+[%- MACRO terminal(label, command, output) BLOCK -%]
+<div class="row-label">[% label %]</div>
+        <pre><span class="prompt">$ </span><b>[% command | html %]</b>[% IF output %]<span class="output">
+[% output | html %]</span>[% END %]</pre>
+        [%- UNLESS output %]
+        <button type="button" class="copy" aria-label="Copy [% label | lower %] command" data-command="[% command | html %]">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path class="copy-icon" d="M5.5 5.5v-2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M3.5 5.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/>
+            <path class="copied-icon" d="M3 8.5l3.5 3.5L13 4.5"/>
+          </svg>
+        </button>
+        [%- END %]
+[%- END -%]
+<div class="top">
+  [% PROCESS desert %]
+  <div class="hero column">
+    <div class="intro">
+      <h1>Write it today. <span>Run it for decades.</span></h1>
+      <p>
+        Build small scripts and big systems you won’t have to rewrite every few years. Perl keeps moving forward, and
+        takes your code along.
+      </p>
+      <div class="actions">
+        <a class="button" href="#start">Get started</a>
+        <a class="button button-quiet" href="https://perldoc.perl.org">Read the docs</a>
+      </div>
+    </div>
+    <div class="panel example">
+      <div class="panel-title"><b>top.pl</b> Most requested pages in an access log</div>
+<pre tabindex="0" role="group" aria-label="Source code of top.pl"><code><i class="k">my</i> <i class="d">%hits</i>;
+<i class="k">while</i> (<i class="k">my</i> <i class="d">$line</i> = &lt;&lt;&gt;&gt;) {
+  <i class="d">$hits</i>{<i class="d">$1</i>}++ <i class="k">if</i> <i class="d">$line</i> =~ <i class="s">/"GET (\S+)/</i>;
+}
 
-<div class="row row-height">
-  <div class="col-12 col-md-4">
-    <a href="/learn.html" class="highlight-module">
-      <h3 class="alternate">Learning</h3>
-      <img src="[% combust.static_url("/images/icons/ic_highlight_pencil.svg") %]" class="ic-highlight">
-      <p>With free online books, over [% perl_stats.cpan_dists %] extension modules, and a large developer community, there are many ways to learn Perl.</p>
-    </a>
-  </div>
-  <div class="col-12 col-md-4">
-    <a href="/community.html" class="highlight-module">
-      <h3 class="alternate">Community</h3>
-      <img src="[% combust.static_url("/images/icons/ic_highlight_user.svg") %]" class="ic-highlight">
-      <p>Perl has an active world wide community with over [% perl_stats.monger_groups %] local groups, mailing lists and support/discussion websites.</p>
-    </a>
-  </div>
-  <div class="col-12 col-md-4">
-    <a href="/docs.html" class="highlight-module">
-      <h3 class="alternate">Docs</h3>
-      <img src="[% combust.static_url("/images/icons/ic_highlight_docs.svg") %]" class="ic-highlight">
-      <p>Core documentation, FAQs and translations.</p>
-    </a>
-  </div>
-  <div class="col-12 col-md-4">
-    <a href="/contribute.html" class="highlight-module">
-      <h3 class="alternate">Contribute</h3>
-      <img src="[% combust.static_url("/images/icons/ic_highlight_contribute.svg") %]" class="ic-highlight">
-      <p>Perl is being actively developed. There are many ways to get involved</p>
-    </a>
-  </div>
-  <div class="col-12 col-md-4">
-    <a href="/cpan.html" class="highlight-module">
-      <h3 class="alternate">CPAN</h3>
-      <img src="[% combust.static_url("/images/icons/ic_highlight_cpan.svg") %]" class="ic-highlight">
-      <p>The Comprehensive Perl Archive Network (CPAN) has over [% perl_stats.cpan_dists %] open source distributions available for download.</p>
-    </a>
-  </div>
-  <div class="col-12 col-md-4">
-    <a href="/events.html" class="highlight-module">
-      <h3 class="alternate">Events</h3>
-      <img src="[% combust.static_url("/images/icons/ic_highlight_calendar.svg") %]" class="ic-highlight">
-      <p>Events, conferences, social and technical events around the world offer lots of networking and learning opportunities.</p>
-    </a>
+<i class="k">my</i> <i class="d">@top</i> = <i class="f">sort</i> { <i class="d">$hits</i>{<i class="d">$b</i>} &lt;=&gt; <i class="d">$hits</i>{<i class="d">$a</i>} } <i class="f">keys</i> <i class="d">%hits</i>;
+<i class="f">printf</i> <i class="s">"%5d  %s\n"</i>, <i class="d">$hits</i>{<i class="d">$_</i>}, <i class="d">$_</i> <i class="k">for</i> <i class="f">splice</i> <i class="d">@top</i>, <i class="v">0</i>, <i class="v">10</i>;</code></pre>
+<pre class="panel-output"><span class="prompt">$ </span><b>perl top.pl access.log</b>
+<span class="output"> 1204  /
+  310  /docs
+   87  /download</span></pre>
+    </div>
   </div>
 </div>
-<div class="row">
-  <div class="col-12 col-md-4 text-center">
-    <h3>Raku</h3>
-    <p>Raku (formerly known as Perl 6) is a sister language, part of the Perl family,
-    not intended as a replacement for Perl,
-    but as its own thing - libraries exist to allow you
-    to call Perl code from Raku programs and vice versa.</p>
-    <p><a class="btn btn-xs btn-success" href="http://www.raku.org" role="button">View details &raquo;</a></p>
-  </div>
-  <div class="col-12 col-md-4 text-center">
-    <h3>The Perl Foundation</h3>
-    <p>The Perl Foundation is dedicated to the advancement of the Perl programming language through open discussion, collaboration, design, and code.</p>
-    <p><a class="btn btn-xs btn-success" href="http://www.perlfoundation.org/" role="button">View details &raquo;</a></p>
- </div>
-  <div class="col-12 col-md-4 text-center">
-    <h3>Sponsor</h3>
-    <p>[% INCLUDE tpl/sponsor.html %]</p>
-  </div>
+
+<div class="column">
+  <section id="start">
+    <h2>Getting started</h2>
+    <p>
+      Perl already comes with macOS and most Linux distributions. If you don’t have it yet, or want the latest
+      version, head over to the <a href="/get.html">download page</a>. Perl has been ported to more than
+      [% perl_stats.platforms %] platforms, from Windows to mainframes.
+    </p>
+    <ol class="panel steps" role="list">
+      <li>[% terminal('Check', 'perl -v') %]</li>
+      <li>
+        <div class="row-label">Write <small>hello.pl</small></div>
+<pre><code><i class="f">print</i> <i class="s">"Hello, Perl!\n"</i>;</code></pre>
+      </li>
+      <li>[% terminal('Run', 'perl hello.pl', 'Hello, Perl!') %]</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span>Hype comes and goes.</span> <span>Perl is forever.</span></h2>
+    <div class="why">
+      <div>
+        [% PROCESS hourglass %]
+        <h3>Upgrade without a rewrite</h3>
+        <p>
+          Backward compatibility is official policy. New features wait behind <code>use v[% version %]</code>, so your
+          existing code can stay as it is.
+        </p>
+      </div>
+      <div>
+        [% PROCESS scroll %]
+        <h3>Agents write it. You keep it.</h3>
+        <p>
+          AI produces code faster than anyone can maintain it. All the more reason to pick a language that doesn’t
+          break it with the next upgrade.
+        </p>
+      </div>
+      <div>
+        [% PROCESS lamp %]
+        <h3>Someone already solved it</h3>
+        <p>
+          CPAN has been collecting Perl libraries since 1995. There are more than 50,000 distributions now, for
+          everything from dates to databases.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where to go from here</h2>
+    <p>There is a lot to explore, and always someone around to ask for directions.</p>
+    <div class="links">
+      <a href="https://perldoc.perl.org/perlintro"><b>Introduction</b> A quick tour of the language for beginners.</a>
+      <a href="https://perldoc.perl.org"><b>Documentation</b> Tutorials and the language reference.</a>
+      <a href="https://metacpan.org"><b>Modules</b> Search CPAN, the archive of Perl libraries.</a>
+      <a href="/community.html"><b>Community</b> Mailing lists, chat and user groups.</a>
+      <a href="/events.html"><b>Events</b> Conferences and local meetings.</a>
+      <a href="/contribute.html"><b>Contribute</b> Report bugs and help with development.</a>
+    </div>
+  </section>
 </div>
